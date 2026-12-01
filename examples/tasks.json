@@ -1,0 +1,30 @@
+{
+  // Put this in <project>/.vscode/tasks.json.
+  // Each task reopens one named Claude Code session when the folder is opened.
+  // Requires the VS Code setting:  "task.allowAutomaticTasks": "on"
+  // Do NOT add "group" to presentation: tasks sharing a group open as split panes in one terminal.
+  "version": "2.0.0",
+  "options": { "shell": { "executable": "/bin/zsh", "args": ["-ilc"] } },
+  "tasks": [
+    {
+      "label": "PM session",
+      "type": "shell",
+      "command": "~/.claude/bin/role_terminal.sh 'PM'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "reveal": "always", "focus": false, "showReuseMessage": false, "clear": true },
+      "runOptions": { "runOn": "folderOpen" }
+    },
+    {
+      "label": "OPS session",
+      "type": "shell",
+      "command": "~/.claude/bin/role_terminal.sh 'OPS' - medium",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "reveal": "always", "focus": false, "showReuseMessage": false, "clear": true },
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}
